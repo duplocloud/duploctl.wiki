@@ -2,13 +2,35 @@
 
 Covers the usage of the user subcommand. Users are admin scope so no `-t` needed. 
 
-## Find a user  
+## Usage
+
+using the `duploctl` command line tool, you can manage users with actions:
 
 ```sh
-duploctl user find pyclient 
+duploctl user <action>
 ```
 
-## Attach User to Tenant  
+## Actions
+
+### list
+
+List all users in the current subscription.
+
+```sh
+duploctl user list
+```
+
+### find
+
+Find a user by their username which is almost always their email address. Only service accounts will have anon email username. 
+
+```sh
+duploctl user find <user>
+```
+
+### add_tenant
+
+Add a tenant to a user. This allows the user to access the tenant and all the resources within it.
 
 ```sh
 duploctl user add_tenant <user> <tenant>
