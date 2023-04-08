@@ -1,5 +1,3 @@
-# Tenants  
-
 Subcommand to manage tenants. 
 
 ## Usage

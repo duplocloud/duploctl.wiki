@@ -1,5 +1,3 @@
-# User Management  
-
 Covers the usage of the user subcommand. Users are admin scope so no `-t` needed. 
 
 ## Usage

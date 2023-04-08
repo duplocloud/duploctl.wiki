@@ -1,5 +1,3 @@
-# Duplo Services 
-
 Duplo cli subcommand to manage services. 
 
 ## Usage
