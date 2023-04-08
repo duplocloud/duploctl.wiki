@@ -10,8 +10,8 @@ duploctl <service> <action> <parameters>
 
 ## Services  
 
-- [Service](Service.md)
-- [Tenant](Tenant.md)
-- [User](User.md)
+- [Service](./Service.md)
+- [Tenant](./Tenant.md)
+- [User](./User.md)
 
 
