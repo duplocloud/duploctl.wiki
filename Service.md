@@ -33,3 +33,11 @@ Update the image of a service.
 ```sh
 duploctl service update_image <service-name> <image-name>
 ```
+
+### restart  
+
+Restart a service.
+
+```sh
+duploctl service restart <service-name>
+```
