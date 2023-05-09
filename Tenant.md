@@ -25,3 +25,19 @@ Find a tenant by name.
 ```bash
 duploctl tenant find <tenant-name>
 ```
+
+### shutdown  
+
+Shutdown a tenant by name and with a schedule.
+
+```bash
+duploctl tenant shutdown <tenant-name> <schedule>
+```
+
+### logging
+
+Enable or disable logging for a tenant.
+
+```bash
+duploctl tenant logging <tenant-name> <true|false>
+```
