@@ -13,5 +13,6 @@ duploctl <service> <action> <parameters>
 - [Service](Service)
 - [Tenant](Tenant)
 - [User](User)
+- [Lambda](lambda)
 
 
