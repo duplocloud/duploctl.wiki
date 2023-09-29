@@ -8,6 +8,15 @@ The basic usage of the client is to create a client object, and then call method
 duploctl <service> <action> <parameters>
 ```
 
+## Environment Variables
+
+The DuploCloud python client will reference these environment variables:
+```
+DUPLO_HOST: https://<hostname>.duplocloud.net
+DUPLO_TOKEN: <DuploCloud access token>
+DUPLO_TENANT: <DuploCloud tenant name>
+```
+
 ## Services  
 
 - [Service](Service)
