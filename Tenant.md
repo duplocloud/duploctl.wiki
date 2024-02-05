@@ -26,6 +26,21 @@ Find a tenant by name.
 duploctl tenant find <tenant-name>
 ```
 
+### create
+
+Create a new tenant with a name and a plan.
+
+```bash
+duploctl tenant create --cli-input tenant.yaml
+```
+
+The `tenant.yaml` file should contain the following:  
+```yaml
+AccountName: mytenant
+PlanID: myplan
+TenantBlueprint: None
+```
+
 ### shutdown  
 
 Shutdown a tenant by name and with a schedule.

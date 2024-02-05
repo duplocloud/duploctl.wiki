@@ -12,10 +12,27 @@ duploctl jit <action>
 
 ## Actions 
 
-### session  
+### aws  
 
-Provides a full sts session with credentials and region.
+Provides a full sts session with credentials and region. The default return is a valid exec credential for the AWS CLI. 
 
 ```sh
-duploctl jit session
+duploctl jit aws
+```
+
+Here is an example for using the duploctl jit for aws in an AWS CLI config file. 
+
+```toml
+[profile myportal]
+region=us-west-2
+output=json
+credential_process=duploctl jit aws --host https://myportal.duplocloud.net --token mytoken
+```
+
+### k8s
+
+Provides a full k8s config file with credentials and context. The default return is a valid kubectl exec credential which is used by kubectl in a `KUBECONFIG` file. 
+
+```sh
+duploctl jit k8s --plan myplan
 ```
