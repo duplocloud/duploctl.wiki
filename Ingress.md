@@ -23,5 +23,5 @@ duploctl ingress list
 Find a ingress by its name.
 
 ```sh
-duploctl ingress find <user>
+duploctl ingress find <ingress_name>
 ```
