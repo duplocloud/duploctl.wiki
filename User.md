@@ -31,5 +31,5 @@ duploctl user find <user>
 Add a tenant to a user. This allows the user to access the tenant and all the resources within it.
 
 ```sh
-duploctl user add_tenant <user> <tenant>
+duploctl user add_user_to_tenant <user> -T <tenant_name>
 ```
