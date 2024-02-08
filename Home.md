@@ -23,5 +23,10 @@ DUPLO_TENANT: <DuploCloud tenant name>
 - [Lambda](Lambda)
 - [Tenant](Tenant)
 - [User](User)
+- [Autoscaling Group](Autoscaling)
+- [ConfigMap](ConfigMap)
+- [CronJob](CronJob)
+- [Host](Host)
+- [Ingress](Ingress)
 
 
