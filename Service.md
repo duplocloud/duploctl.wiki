@@ -34,10 +34,34 @@ Update the image of a service.
 duploctl service update_image <service-name> <image-name>
 ```
 
+### bulk_update_image  
+
+Bulk update the image of a services.
+
+```sh
+duploctl service bulk_update_image -S <service-name-1> <image-name-1> -S <service-name-2> <image-name-2>
+```
+
 ### restart  
 
 Restart a service.
 
 ```sh
 duploctl service restart <service-name>
+```
+
+### Stop  
+
+Stop a service.
+
+```sh
+duploctl service stop <service-name>
+```
+
+### Start  
+
+Start a service.
+
+```sh
+duploctl service start <service-name>
 ```
