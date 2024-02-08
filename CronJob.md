@@ -35,3 +35,11 @@ Update the container image used in a cronjob.
 ```sh
 duploctl cronjob update_image <cronjob-name> <image-name>
 ```
+
+### update_cron_schedule
+
+Update the container cron schedule used.
+
+```sh
+duploctl cronjob update_schedule <cronjob-name> <cron_syntax> // Exmaple cron-syntax: '*/5 * * * *' (In single quotes)
+```
