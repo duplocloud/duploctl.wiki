@@ -46,7 +46,10 @@ TenantBlueprint: None
 Shutdown a tenant by name and with a schedule.
 
 ```bash
-duploctl tenant shutdown <tenant-name> <schedule>
+// Below command shutdown the tenant after 5 minutes (default)
+duploctl tenant shutdown <tenant-name>
+// Below command shutdown the tenant after given time 'minutes'(m), 'hours'(h) and 'day'(d) and it also support overriding the shutdown time.
+duploctl tenant shutdown <tenant-name> <time) // Example: 5m, 2h, 1d
 ```
 
 ### logging
@@ -54,5 +57,5 @@ duploctl tenant shutdown <tenant-name> <schedule>
 Enable or disable logging for a tenant.
 
 ```bash
-duploctl tenant logging <tenant-name> <true|false>
+duploctl tenant logging <tenant-name> (default: true) // false not supported
 ```
