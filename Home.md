@@ -28,5 +28,7 @@ DUPLO_TENANT: <DuploCloud tenant name>
 - [CronJob](CronJob)
 - [Host](Host)
 - [Ingress](Ingress)
-
-
+- [Jit](Jit)
+- [Secret](Secret)
+- [System](System)
+- [Version](Version)
