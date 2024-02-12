@@ -8,6 +8,28 @@ The basic usage of the client is to create a client object, and then call method
 duploctl <service> <action> <parameters>
 ```
 
+## Parameters
+
+### Output
+
+Select Python Formatter for output
+
+default: json
+
+```
+duploctl service list -o yaml
+```
+
+### Query
+
+JMESPath query for filtering and reformatting the response
+
+```
+duploctl lambda list -q "[].FunctionName" -o yaml
+duploctl lambda list -q "[].[FunctionName, Handler, PackageType.Value]"
+duploctl service list -q "[].[Name, Template.Containers[0].Image]"
+```
+
 ## Environment Variables
 
 The DuploCloud python client will reference these environment variables:
