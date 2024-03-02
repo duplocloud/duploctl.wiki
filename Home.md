@@ -22,10 +22,11 @@ The DuploCloud python client will reference these environment variables:
 | DUPLO_HOME | --home-dir | DuploCloud home directory |
 | DUPLO_CACHE | --cache-dir | DuploCloud cache directory |
 | DUPLO_CONFIG | --config-file | DuploCloud config file |
+| DUPLO_CONTEXT | --context | DuploCloud context to use from configuration file. | 
 
 ### Configuration File
 
-The configuration file contains all the settings and a list of contexts to choose from. This where any user specific settings are stored. The default location is `~/.duplo/config`. See the global settings above for the environment variable to change the location.  
+The configuration file contains all the settings and a list of contexts to choose from. This where any user specific settings are stored. The default location is `~/.duplo/config`. See the global settings above for the environment variable to change the location. On any command you may choose a context from the configuration file using the `--context` option. Choosing a context will take precedence over the environment variables. The current-context is only used if no host or context is provided by environment variables or command line options.
 
 ```yaml
 current-context: myportal
@@ -39,6 +40,14 @@ contexts:
   host: https://myportal.duplocloud.net
   interactive: true
   admin: true
+```
+
+## Interactive Mode  
+
+The interactive mode will use the browser to authenticate and get a token. This is useful for when you don't have a token or want to use a different account. The interactive mode will also allow you to choose a tenant if you have access to more than one. You can also choose to use the admin token if you have access to it with `--admin` option. 
+
+```sh
+duploctl service list --interactive --tenant mytenant
 ```
 
 ### Output
@@ -55,11 +64,18 @@ duploctl service list -o yaml
 
 JMESPath query for filtering and reformatting the response
 
-```
+**A few examples:**  
+```sh
 duploctl lambda list -q "[].FunctionName" -o yaml
 duploctl lambda list -q "[].[FunctionName, Handler, PackageType.Value]"
 duploctl service list -q "[].[Name, Template.Containers[0].Image]"
 ```
+
+**A more exciting example:**  
+```sh
+duploctl tenant list -q "[].AccountName" -o yaml --admin --interactive --nocache
+```
+
 
 ## Services  
 

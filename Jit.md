@@ -29,6 +29,12 @@ output=json
 credential_process=duploctl jit aws --host https://myportal.duplocloud.net --token mytoken
 ```
 
+Here is an example using a query and env output to create some just in time aws credentials. 
+
+```sh
+duploctl jit aws -o env -q '{AWS_ACCESS_KEY_ID: AccessKeyId, AWS_SECRET_ACCESS_KEY: SecretAccessKey, AWS_SESSION_TOKEN: SessionToken, AWS_REGION: Region}'
+```
+
 ### k8s
 
 Provides a full k8s config file with credentials and context. The default return is a valid kubectl exec credential which is used by kubectl in a `KUBECONFIG` file. 
