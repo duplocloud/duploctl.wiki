@@ -23,6 +23,7 @@ The DuploCloud python client will reference these environment variables:
 | DUPLO_CACHE | --cache-dir | DuploCloud cache directory |
 | DUPLO_CONFIG | --config-file | DuploCloud config file |
 | DUPLO_CONTEXT | --context | DuploCloud context to use from configuration file. | 
+| DUPLO_BROWSER | --browser | Desired browser to use. |
 
 ### Configuration File
 
