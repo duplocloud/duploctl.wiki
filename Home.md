@@ -95,3 +95,4 @@ duploctl tenant list -q "[].AccountName" -o yaml --admin --interactive --nocache
 - [Version](Version.md)
 - [S3](S3.md)
 - [PVC](PVC.md)
+- [Storageclass](storageclass.md)
