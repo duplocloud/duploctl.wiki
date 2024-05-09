@@ -94,4 +94,4 @@ duploctl tenant list -q "[].AccountName" -o yaml --admin --interactive --nocache
 - [System](System.md)
 - [Version](Version.md)
 - [S3](S3.md)
-- [Persistent-Volume(PVC)](Persistent Volume(PVC).md)
+- [Persistent Volume(PVC)](Persistent Volume(PVC).md)
