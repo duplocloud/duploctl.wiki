@@ -1,0 +1,1 @@
+--8<-- "plugins/aws/README.md"
