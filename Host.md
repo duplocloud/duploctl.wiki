@@ -1,27 +1,10 @@
-Covers the usage of the user subcommand.
+---
+kind: Hosts
+---
+Covers the usage of the Hosts subcommand.
 
-## Usage
+::: duplo_resource.hosts.DuploHosts
+    options: 
+      inherited_members: true
+      foo: buzzle uzzle
 
-using the `duploctl` command line tool, you can manage hosts with actions:
-
-```sh
-duploctl hosts <action>
-```
-
-## Actions
-
-### list
-
-List all hosts in the current subscription.
-
-```sh
-duploctl hosts list
-```
-
-### find
-
-Find details of host by its name.
-
-```sh
-duploctl hosts find <user>
-```
