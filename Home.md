@@ -16,9 +16,10 @@ The DuploCloud python client will reference these environment variables:
 
 | Variable | Arg | Description |
 | -------- | --- | ----------- |
-| DUPLO_HOST | -h | DuploCloud hostname |
-| DUPLO_TOKEN | -t | DuploCloud access token |
-| DUPLO_TENANT | -n | DuploCloud tenant name |
+| DUPLO_HOST | --host | DuploCloud hostname |
+| DUPLO_TOKEN | --token | DuploCloud access token |
+| DUPLO_TENANT | --tenant | DuploCloud tenant name if you don't have the id |
+| DUPLO_TENANT_ID | --tenant-id | If you have the id of the DuploCloud tenant instead of the name |
 | DUPLO_HOME | --home-dir | DuploCloud home directory |
 | DUPLO_CACHE | --cache-dir | DuploCloud cache directory |
 | DUPLO_CONFIG | --config-file | DuploCloud config file |
