@@ -1,0 +1,62 @@
+<table>
+  <tbody>
+    <tr>
+      <th>Help</th>
+      <td>
+        <div class="doc-md-description">
+          {{ arg.attributes.get("help", None) }}
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <th>Flags</th>
+      <td>{{ arg.flags | list_to_csv }}</td>
+    </tr>
+    {% if arg.env %}
+    <tr>
+      <th>Environment Variable</th>
+      <td>{{ arg.env }}</td>
+    </tr>
+    {% endif %}
+    <tr>
+      <th>Type</th>
+      <td>{{ arg.type_name }}</td>
+    </tr>
+    {% set action = arg.attributes.get("action") %}
+    {% if action %}
+    <tr>
+      <th>Action</th>
+      <td>{{ action | string_or_class_name }}</td>
+    </tr>
+    {% endif %}
+    <tr>
+      <th>Required</th>
+      <td>{{ arg.attributes.get("required", False) }}</td>
+    </tr>
+    <tr>
+      <th>Default</th>
+      <td>{{ arg.attributes.get("default", None) }}</td>
+    </tr>
+    {% set choices = arg.attributes.get("choices", None) %}
+    {% if choices %}
+    <tr>
+      <th>Choices</th>
+      <td>{{ choices | list_to_csv }}</td>
+    </tr>
+    {% endif %}
+    {% set metavar = arg.attributes.get("metavar", None) %}
+    {% if metavar %}
+    <tr>
+      <th>Metavar</th>
+      <td>{{ metavar }}</td>
+    </tr>
+    {% endif %}
+    {% set nargs = arg.attributes.get("nargs", None) %}
+    {% if nargs %}
+    <tr>
+      <th>Nargs</th>
+      <td>{{ nargs }}</td>
+    </tr>
+    {% endif %}
+  </tbody>
+</table>
