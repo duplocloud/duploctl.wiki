@@ -77,23 +77,3 @@ duploctl service list -q "[].[Name, Template.Containers[0].Image]"
 ```sh
 duploctl tenant list -q "[].AccountName" -o yaml --admin --interactive --nocache
 ```
-
-
-## Services  
-
-- [Service](Service.md)
-- [Lambda](Lambda.md)
-- [Tenant](Tenant.md)
-- [User](User.md)
-- [Autoscaling Group](Autoscaling.md)
-- [ConfigMap](ConfigMap.md)
-- [CronJob](CronJob.md)
-- [Host](Host.md)
-- [Ingress](Ingress.md)
-- [Jit](Jit.md)
-- [Secret](Secret.md)
-- [System](System.md)
-- [Version](Version.md)
-- [S3](S3.md)
-- [PVC](PVC.md)
-- [Storageclass](storageclass.md)
