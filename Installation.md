@@ -1,5 +1,5 @@
-{% set release_url = repo_url + '/releases/download/v' + version %}
-{% set package = 'duplocloud_client-' + version + '.tar.gz' %}
+{%- set release_url = repo_url + '/releases/download/v' + version %}
+{%- set package = 'duplocloud_client-' + version + '.tar.gz' %}
 PIP PyPi: 
 [duplocloud-client](https://pypi.org/project/duplocloud-client/{{ version }}/)
 ```sh
