@@ -33,21 +33,7 @@ Context:
     {% elif config.show_docstring_modules and section.kind.value == "modules" %}
       {% include "docstring/modules"|get_template with context %}
     {% elif config.show_docstring_parameters and section.kind.value == "parameters" %}
-      {% if config.command_model %}
-        {% set schema_json = config.command_model | model_schema %}
-        {% if schema_json %}
-          <details class="info" open>
-            <summary>Model: {{ config.command_model }}</summary>
-            <div class="highlight">
-              <pre><code class="language-json">{{ schema_json }}</code></pre>
-            </div>
-          </details>
-        {% endif %}
-      {% endif %}
-      {% if config.is_command %}
-        {% set cli_args = html_id | command_args %}
-        {% include "command_params.html.jinja" with context %}
-      {% else %}
+      {% if not config.is_command %}
         {% filter page_meta %}
           {% include "docstring/parameters"|get_template with context %}
         {% endfilter %}
@@ -74,4 +60,19 @@ Context:
       {% include "docstring/admonition"|get_template with context %}
     {% endif %}
   {% endfor %}
+{% endif %}
+{% if config.is_command %}
+  {% if config.command_model %}
+    {% set schema_json = config.command_model | model_schema %}
+    {% if schema_json %}
+      <details class="info" open>
+        <summary>Model: {{ config.command_model }}</summary>
+        <div class="highlight">
+          <pre><code class="language-json">{{ schema_json }}</code></pre>
+        </div>
+      </details>
+    {% endif %}
+  {% endif %}
+  {% set cli_args = html_id | command_args %}
+  {% include "command_params.html.jinja" with context %}
 {% endif %}
