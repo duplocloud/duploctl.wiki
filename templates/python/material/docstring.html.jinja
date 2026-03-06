@@ -45,7 +45,7 @@ Context:
         {% endif %}
       {% endif %}
       {% if config.is_command %}
-        {% set cli_args = html_id | command_args(config.command_model) %}
+        {% set cli_args = html_id | command_args %}
         {% include "command_params.html.jinja" with context %}
       {% else %}
         {% filter page_meta %}

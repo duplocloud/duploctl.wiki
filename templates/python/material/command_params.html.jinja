@@ -1,10 +1,8 @@
-{#- Template for rendering CLI argument cards for @Command methods.
-
-This replaces the default parameters table with rich CLI-focused cards
-that display flags, type, default, env var, choices, and other metadata.
+{#- Compact CLI argument cards for @Command methods.
 
 Context:
-  cli_args (list[dict]): List of arg metadata dicts from command_args filter.
+  cli_args (list[Arg]): Arg objects from command_args filter.
+  config (dict): mkdocstrings config (may have command_model).
 -#}
 
 {% if cli_args %}
@@ -14,31 +12,34 @@ Context:
     <div class="cli-arg-card{% if arg.positional %} cli-arg-positional{% endif %}">
       <div class="cli-arg-header">
         <code class="cli-arg-flags">{{ arg.flags | join(', ') }}</code>
-        {% if arg.metavar %}
-          {% if arg.metavar is string %}
-            <span class="cli-arg-metavar">&lt;{{ arg.metavar }}&gt;</span>
+        {% set metavar = arg.attributes.get("metavar") %}
+        {% if metavar %}
+          {% if metavar is string %}
+            <span class="cli-arg-metavar">&lt;{{ metavar }}&gt;</span>
           {% else %}
-            {% for m in arg.metavar %}
+            {% for m in metavar %}
               <span class="cli-arg-metavar">&lt;{{ m }}&gt;</span>
             {% endfor %}
           {% endif %}
         {% endif %}
-        {% if arg.required %}
+        {% if arg.attributes.get("required", False) %}
           <span class="cli-arg-badge cli-arg-required">required</span>
         {% elif arg.positional %}
           <span class="cli-arg-badge cli-arg-positional-badge">positional</span>
-        {% elif arg.action == "append" %}
+        {% elif arg.attributes.get("action") == "append" %}
           <span class="cli-arg-badge cli-arg-repeatable">repeatable</span>
         {% endif %}
       </div>
       <div class="cli-arg-body">
-        {{ arg.help }}
+        {{ arg.attributes.get("help", "") }}
       </div>
       <div class="cli-arg-meta">
-        {% if arg.args_anchor %}
-          <span class="cli-arg-type" title="Type"><a href="../Args/#{{ arg.args_anchor }}" class="cli-arg-link">{{ arg.type_name }}</a></span>
+        {% set anchor = arg | args_ref %}
+        {% set type_display = config.command_model if config.command_model and arg.__name__ == "file" else arg.type_name %}
+        {% if anchor %}
+          <span class="cli-arg-type" title="Type"><a href="../Args/#{{ anchor }}" class="cli-arg-link">{{ type_display }}</a></span>
         {% else %}
-          <span class="cli-arg-type" title="Type">{{ arg.type_name }}</span>
+          <span class="cli-arg-type" title="Type">{{ type_display }}</span>
         {% endif %}
         {% if arg.default is not none and arg.default != false %}
           <span class="cli-arg-default" title="Default">default: <code>{{ arg.default }}</code></span>
@@ -46,16 +47,19 @@ Context:
         {% if arg.env %}
           <span class="cli-arg-env" title="Environment Variable">env: <code>${{ arg.env }}</code></span>
         {% endif %}
-        {% if arg.action and arg.action not in ["store_true", "store", "None", "append"] %}
-          <span class="cli-arg-action" title="Action">action: <code>{{ arg.action }}</code></span>
+        {% set action = arg.attributes.get("action") | string_or_class_name %}
+        {% if action and action not in ["store_true", "store", "None", "append"] %}
+          <span class="cli-arg-action" title="Action">action: <code>{{ action }}</code></span>
         {% endif %}
-        {% if arg.nargs and arg.nargs != "?" %}
-          <span class="cli-arg-nargs" title="Number of arguments">nargs: <code>{{ arg.nargs }}</code></span>
+        {% set nargs = arg.attributes.get("nargs") %}
+        {% if nargs and nargs != "?" %}
+          <span class="cli-arg-nargs" title="Number of arguments">nargs: <code>{{ nargs }}</code></span>
         {% endif %}
       </div>
-      {% if arg.choices %}
+      {% set choices = arg.attributes.get("choices") %}
+      {% if choices %}
         <div class="cli-arg-choices">
-          {% for choice in arg.choices %}
+          {% for choice in choices %}
             <code class="cli-choice">{{ choice }}</code>
           {% endfor %}
         </div>
