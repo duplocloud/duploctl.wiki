@@ -1,0 +1,185 @@
+/* CLI Argument Cards */
+.cli-args {
+  margin: 0.5em 0 1em;
+}
+
+.cli-arg-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 3px solid var(--md-primary-fg-color);
+  border-radius: 4px;
+  padding: 0.6em 0.8em;
+  margin-bottom: 0.5em;
+  background: var(--md-code-bg-color);
+}
+
+.cli-arg-card.cli-arg-positional {
+  border-left-color: var(--md-accent-fg-color);
+}
+
+.cli-arg-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+
+.cli-arg-flags {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--md-code-hl-name-color);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.cli-arg-metavar {
+  font-size: 0.8em;
+  color: var(--md-default-fg-color--light);
+  font-style: italic;
+}
+
+.cli-arg-badge {
+  font-size: 0.65em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.15em 0.5em;
+  border-radius: 3px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.cli-arg-required {
+  background: var(--md-code-hl-special-color);
+  color: #fff;
+}
+
+.cli-arg-positional-badge {
+  background: var(--md-accent-fg-color);
+  color: #fff;
+}
+
+.cli-arg-repeatable {
+  background: var(--md-code-hl-string-color);
+  color: #fff;
+}
+
+.cli-arg-body {
+  margin: 0.3em 0;
+  font-size: 0.85em;
+  color: var(--md-default-fg-color--light);
+}
+
+.cli-arg-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-wrap: wrap;
+  font-size: 0.75em;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.cli-arg-meta > span:not(:last-child)::after {
+  content: "\00b7";
+  margin-left: 0.4em;
+  color: var(--md-default-fg-color--lightest);
+}
+
+.cli-arg-type {
+  font-weight: 600;
+  color: var(--md-code-hl-keyword-color);
+}
+
+.cli-arg-meta code {
+  font-size: 0.95em;
+  padding: 0 0.2em;
+  background: none;
+  border: none;
+}
+
+.cli-arg-env code {
+  color: var(--md-code-hl-variable-color);
+}
+
+.cli-arg-choices {
+  display: flex;
+  gap: 0.3em;
+  flex-wrap: wrap;
+  margin-top: 0.3em;
+  padding-top: 0.3em;
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+}
+
+.cli-choice {
+  font-size: 0.78em;
+  padding: 0.1em 0.45em;
+  border-radius: 3px;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  border: none;
+}
+
+/* Full-style cards (Args.md reference page) */
+.cli-arg-card--full {
+  padding: 0.8em 1em;
+  margin-bottom: 0.8em;
+}
+
+.cli-arg-card--full .cli-arg-flags {
+  font-size: 1em;
+}
+
+.cli-arg-card--full .cli-arg-body {
+  font-size: 0.9em;
+  margin: 0.5em 0;
+}
+
+.cli-arg-detail {
+  margin-top: 0.4em;
+}
+
+.cli-arg-table {
+  width: auto;
+  border-collapse: collapse;
+  font-size: 0.82em;
+}
+
+.cli-arg-table th {
+  text-align: right;
+  padding: 0.2em 0.8em 0.2em 0;
+  color: var(--md-default-fg-color--lighter);
+  font-weight: 600;
+  white-space: nowrap;
+  border: none;
+  vertical-align: top;
+}
+
+.cli-arg-table td {
+  padding: 0.2em 0;
+  border: none;
+}
+
+.cli-arg-table code {
+  font-size: 0.95em;
+  padding: 0 0.2em;
+  background: none;
+  border: none;
+}
+
+.cli-arg-env-code {
+  color: var(--md-code-hl-variable-color);
+}
+
+/* Arg link in compact @Command cards */
+.cli-arg-link {
+  font-size: 0.75em;
+  color: var(--md-typeset-a-color);
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.cli-arg-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}

@@ -1,62 +1,90 @@
-<table>
-  <tbody>
-    <tr>
-      <th>Help</th>
-      <td>
-        <div class="doc-md-description">
-          {{ arg.attributes.get("help", None) }}
-        </div>
-      </td>
-    </tr>
-    <tr>
-      <th>Flags</th>
-      <td>{{ arg.flags | list_to_csv }}</td>
-    </tr>
-    {% if arg.env %}
-    <tr>
-      <th>Environment Variable</th>
-      <td>{{ arg.env }}</td>
-    </tr>
-    {% endif %}
-    <tr>
-      <th>Type</th>
-      <td>{{ arg.type_name }}</td>
-    </tr>
-    {% set action = arg.attributes.get("action") %}
-    {% if action %}
-    <tr>
-      <th>Action</th>
-      <td>{{ action | string_or_class_name }}</td>
-    </tr>
-    {% endif %}
-    <tr>
-      <th>Required</th>
-      <td>{{ arg.attributes.get("required", False) }}</td>
-    </tr>
-    <tr>
-      <th>Default</th>
-      <td>{{ arg.attributes.get("default", None) }}</td>
-    </tr>
-    {% set choices = arg.attributes.get("choices", None) %}
-    {% if choices %}
-    <tr>
-      <th>Choices</th>
-      <td>{{ choices | list_to_csv }}</td>
-    </tr>
-    {% endif %}
-    {% set metavar = arg.attributes.get("metavar", None) %}
+{#- Template for rendering a single CLI arg on the Args.md reference page.
+
+This is the "open" style — more spacious than the @Command compact cards.
+The arg's docstring (if any) is rendered above via the docstring block in attribute.html.jinja.
+
+Context:
+  arg (duplocloud.argtype.Arg): The Arg instance from the cli_arg filter.
+-#}
+
+<div class="cli-arg-card cli-arg-card--full{% if arg.positional %} cli-arg-positional{% endif %}">
+  <div class="cli-arg-header">
+    <code class="cli-arg-flags">{{ arg.flags | list_to_csv }}</code>
+    {% set metavar = arg.attributes.get("metavar") %}
     {% if metavar %}
-    <tr>
-      <th>Metavar</th>
-      <td>{{ metavar }}</td>
-    </tr>
+      {% if metavar is string %}
+        <span class="cli-arg-metavar">&lt;{{ metavar }}&gt;</span>
+      {% else %}
+        {% for m in metavar %}
+          <span class="cli-arg-metavar">&lt;{{ m }}&gt;</span>
+        {% endfor %}
+      {% endif %}
     {% endif %}
-    {% set nargs = arg.attributes.get("nargs", None) %}
-    {% if nargs %}
-    <tr>
-      <th>Nargs</th>
-      <td>{{ nargs }}</td>
-    </tr>
+    {% if arg.attributes.get("required", False) %}
+      <span class="cli-arg-badge cli-arg-required">required</span>
+    {% elif arg.positional %}
+      <span class="cli-arg-badge cli-arg-positional-badge">positional</span>
     {% endif %}
-  </tbody>
-</table>
+  </div>
+
+  {% set help_text = arg.attributes.get("help") %}
+  {% if help_text %}
+    <div class="cli-arg-body">
+      {{ help_text }}
+    </div>
+  {% endif %}
+
+  <div class="cli-arg-detail">
+    <table class="cli-arg-table">
+      <tbody>
+        <tr>
+          <th>Type</th>
+          <td><span class="cli-arg-type">{{ arg.type_name }}</span></td>
+        </tr>
+        {% if arg.default is not none %}
+        <tr>
+          <th>Default</th>
+          <td><code>{{ arg.default }}</code></td>
+        </tr>
+        {% endif %}
+        {% if arg.env %}
+        <tr>
+          <th>Env</th>
+          <td><code class="cli-arg-env-code">${{ arg.env }}</code></td>
+        </tr>
+        {% endif %}
+        {% set action = arg.attributes.get("action") %}
+        {% if action %}
+        <tr>
+          <th>Action</th>
+          <td>
+            {% set action_name = action | string_or_class_name %}
+            {% set action_module = action.__module__ | default(None) %}
+            {% if action_module == "duplocloud.argtype" %}
+              <a href="../ArgType/#{{ action_module }}.{{ action.__qualname__ }}">{{ action_name }}</a>
+            {% else %}
+              <code>{{ action_name }}</code>
+            {% endif %}
+          </td>
+        </tr>
+        {% endif %}
+        {% set nargs = arg.attributes.get("nargs") %}
+        {% if nargs %}
+        <tr>
+          <th>Nargs</th>
+          <td><code>{{ nargs }}</code></td>
+        </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  {% set choices = arg.attributes.get("choices") %}
+  {% if choices %}
+    <div class="cli-arg-choices">
+      {% for choice in choices %}
+        <code class="cli-choice">{{ choice }}</code>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
