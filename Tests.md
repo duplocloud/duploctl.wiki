@@ -152,6 +152,53 @@ These mark tests that require a specific kind of infrastructure to be running.
 | `ecs` | ECS (AWS only) | Tests for ECS services, task definitions, etc. |
 | `duplo` | Duplo-native | No k8s, no ECS — simplest infra type |
 
+### Resource markers
+
+Every test class and every parametrized resource entry carries a marker named after
+the resource. This lets you zoom in on one resource without listing files manually.
+
+| Marker | Resource |
+|--------|----------|
+| `hosts` | EC2 host lifecycle |
+| `asg` | Auto Scaling Group |
+| `configmap` | Kubernetes ConfigMap |
+| `secret` | Kubernetes Secret |
+| `ingress` | Kubernetes Ingress |
+| `job` | Kubernetes Job |
+| `cronjob` | Kubernetes CronJob |
+| `lambda_` | AWS Lambda (`lambda` is a Python keyword — use `lambda_` in `-m` expressions) |
+| `rds` | RDS instance |
+| `cloudfront` | CloudFront distribution |
+| `awssecret` | AWS Secrets Manager secret |
+| `jit` | JIT credentials |
+
+Resource markers compose freely with infra-type markers. Because `TestInfra` and
+`TestTenant` carry the `lifecycle` marker, the pattern for focusing on a single
+resource is:
+
+```
+(integration and <cloud>) and (<resource> or lifecycle)
+```
+
+```sh
+# Lambda only
+pytest src -m "(integration and aws) and (lambda_ or lifecycle)" --infra testk8siso --tenant testk8siso --no-cov -v
+
+# Lambda + RDS together
+pytest src -m "(integration and aws) and (lambda_ or rds or lifecycle)" --infra testk8siso --tenant testk8siso --no-cov -v
+
+# Configmap only (k8s infra)
+pytest src -m "(integration and k8s) and (configmap or lifecycle)" --infra testk8siso --tenant testk8siso --no-cov -v
+
+# All aws resources (no lifecycle filter needed — lifecycle is included via `aws`)
+pytest src -m "integration and aws" --infra testk8siso --tenant testk8siso --no-cov -v
+```
+
+> **`lifecycle` marker:** applied to `TestInfra` and `TestTenant`. These classes must
+> be collected for dep registration (`create_infra`, `create_tenant`, `find_tenant_resource`)
+> to work. When filtering by resource marker, `or lifecycle` pulls them in without
+> requiring you to list test files manually.
+
 ---
 
 ## Dependencies & Ordering
@@ -174,14 +221,10 @@ steps; higher numbers are for per-resource tests; the 990s are for teardown.
 | **10** | create tenant |
 | **11** | list + find tenant |
 | **12** | additional tenant reads (users, billing, region, DNS) |
-| **20–24** | hosts: create → find → stop → start → reboot |
-| **30–34** | ASG: create → find → update → list → scale |
-| **40–41** | bulk tenant resources: create → find (parametrized) |
-| **50–52** | configmap: create → find → update |
-| **60–62** | secret: create → find → update |
-| **70–72** | ingress: create → update → list |
-| **75–76** | job: create → find/list/pods |
-| **80–81** | cronjob mutations |
+| **20–21** | k8s hosts: create → find (prerequisite node for workloads) |
+| **22–26** | AWS hosts: create → find → stop → start → reboot (full EC2 lifecycle) |
+| **40–47** | RDS: engine version check → create → find → resize → stop → start → replica create → replica find |
+| **50–51** | bulk tenant resources: create → find (parametrized: configmap, cronjob) |
 | **90–94** | cloudfront: create → update → list → disable → enable |
 | **100–102** | AWS secret: create → find → update |
 | **110** | JIT credential tests |
@@ -234,31 +277,32 @@ these lifecycle classes will cause all downstream deps to warn and skip.
 
 ## Example Workflows
 
-### Isolated infra smoke test (create + destroy only)
-
-```sh
-pytest src/tests/test_infra.py -m integration -v
-```
-
-### K8s resources only against an existing infra
-
-```sh
-pytest src -m "integration and k8s" \
-  --infra testk8siso \
-  --tenant mytenant \
-  -v
-```
-
-### All AWS integration tests (the full expensive run)
-
-```sh
-pytest src -m "integration and aws" -v
-```
-
-### Just unit tests in CI
+### Unit tests only — fast, no credentials
 
 ```sh
 pytest src -m unit
+```
+
+### Zoom in on a single resource
+
+```sh
+# Lambda (AWS) — `or lifecycle` ensures infra/tenant prereqs are collected
+pytest src -m "(integration and aws) and (lambda_ or lifecycle)" --infra testk8siso --tenant testk8siso --no-cov -v
+
+# Configmap (k8s)
+pytest src -m "(integration and k8s) and (configmap or lifecycle)" --infra testk8siso --tenant testk8siso --no-cov -v
+```
+
+### All k8s resources against an existing infra
+
+```sh
+pytest src -m "integration and k8s" --infra testk8siso --tenant testk8siso --no-cov -v
+```
+
+### Full AWS run (expensive — creates real resources)
+
+```sh
+pytest src -m "integration and aws" -v
 ```
 
 ---
