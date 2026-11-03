@@ -12,5 +12,6 @@
       unwrap_annotated: false
       show_if_no_docstring: true
       separate_signature: true
-      is_cli_arg: true
+      extra:
+        is_cli_arg: true
       members_order: source

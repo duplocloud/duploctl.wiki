@@ -35,7 +35,7 @@ Context:
       </div>
       <div class="cli-arg-meta">
         {% set anchor = arg | args_ref %}
-        {% set type_display = config.command_model if config.command_model and arg.__name__ == "file" else arg.type_name %}
+        {% set type_display = config.extra.command_model if config.extra.command_model and arg.__name__ == "file" else arg.type_name %}
         {% if anchor %}
           <span class="cli-arg-type" title="Type"><a href="../Args/#{{ anchor }}" class="cli-arg-link">{{ type_display }}</a></span>
         {% else %}
